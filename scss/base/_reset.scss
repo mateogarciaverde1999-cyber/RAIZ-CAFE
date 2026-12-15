@@ -22,7 +22,8 @@ body {
 }
 
 // Evita scroll horizontal por animaciones laterales de AOS
-main {
+main,
+footer {
   overflow-x: clip;
 }
 
@@ -51,7 +52,7 @@ a {
 // Contenedor de Bootstrap con márgenes más generosos
 .container {
   max-width: $ancho-max;
-  padding-inline: 1.25rem;
+  padding-inline: 1.5rem; // igual al gutter de .g-5 para evitar desbordes
 
   @include respond(tablet) {
     padding-inline: 2rem;
