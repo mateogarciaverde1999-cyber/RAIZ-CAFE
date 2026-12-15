@@ -59,3 +59,30 @@
     scroll-behavior: auto !important;
   }
 }
+
+// ---------- Transición entre páginas ----------
+@keyframes entrar-pagina {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes latido {
+  0% {
+    box-shadow: 0 0 0 0 rgba($c-verde, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba($c-verde, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba($c-verde, 0);
+  }
+}
+
+body {
+  animation: entrar-pagina 0.6s $ease; // sin "fill" para que .saliendo pueda cambiar la opacidad
+}
+
+.saliendo body {
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}

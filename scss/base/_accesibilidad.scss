@@ -1,0 +1,22 @@
+@use '../abstracts' as *;
+
+// Enlace "Saltar al contenido": invisible hasta recibir foco con el teclado
+.saltar {
+  position: fixed;
+  top: $esp-2;
+  left: $esp-2;
+  z-index: 2000;
+  @extend %boton-base;
+  @include boton($c-tinta, $c-fondo);
+  transform: translateY(-200%);
+  transition: transform 0.35s $ease;
+
+  &:focus,
+  &:focus-visible {
+    transform: translateY(0);
+  }
+}
+
+main:focus {
+  outline: none;
+}

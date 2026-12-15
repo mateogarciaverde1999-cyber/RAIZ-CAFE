@@ -1,0 +1,29 @@
+@use '../abstracts' as *;
+
+// Indicador "Abierto ahora / Cerrado" calculado con la hora de Buenos Aires
+.estado-local {
+  @include flex(row, flex-start, center, 0.6rem);
+
+  &__punto {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: $c-gris;
+    transition: background-color 0.4s $ease;
+  }
+
+  &--abierto &__punto {
+    background-color: $c-verde;
+    animation: latido 2s ease-out infinite;
+  }
+
+  &--cerrado &__punto {
+    background-color: #b4483c;
+  }
+
+  // Variante sobre fondo oscuro (footer)
+  &--clara {
+    color: $c-fondo;
+  }
+}

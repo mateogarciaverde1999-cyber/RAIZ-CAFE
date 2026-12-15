@@ -1,5 +1,19 @@
 @use '../abstracts' as *;
 
+// Cabecera fija: se compacta al bajar y se oculta / reaparece (clases que agrega js/main.js)
+.cabecera-sitio {
+  transition: transform 0.5s $ease;
+
+  &--oculta {
+    transform: translateY(-100%);
+  }
+
+  &--compacta .navbar-raiz {
+    padding-block: 0.55rem;
+    background-color: rgba($c-fondo, 0.94);
+  }
+}
+
 // Navbar de Bootstrap personalizada
 .navbar-raiz {
   background-color: rgba($c-fondo, 0.85);
@@ -7,6 +21,7 @@
   -webkit-backdrop-filter: saturate(180%) blur(14px);
   border-bottom: $borde;
   padding-block: 0.9rem;
+  transition: padding 0.4s $ease, background-color 0.4s $ease;
 
   .navbar-brand {
     @include flex(row, flex-start, center, 0.7rem);

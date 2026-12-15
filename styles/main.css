@@ -5,7 +5,7 @@
   object-fit: cover;
 }
 
-.cifras strong, .linea-tiempo strong, .cita blockquote, .cinta span, .footer__titulo, .titulo-xl, .titulo-l {
+.error-404__codigo, .cifras strong, .linea-tiempo strong, .cita blockquote, .cinta span, .footer__titulo, .titulo-xl, .titulo-l {
   font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   font-weight: 300;
   letter-spacing: -0.035em;
@@ -24,7 +24,7 @@
   padding: 0;
 }
 
-.boton {
+.boton, .saltar {
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -228,12 +228,78 @@ h4 {
     scroll-behavior: auto !important;
   }
 }
+@keyframes entrar-pagina {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes latido {
+  0% {
+    box-shadow: 0 0 0 0 rgba(79, 125, 92, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(79, 125, 92, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(79, 125, 92, 0);
+  }
+}
+body {
+  animation: entrar-pagina 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.saliendo body {
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.saltar {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 2000;
+  background-color: #1d1c1a;
+  color: #fbfaf7;
+  border: 1px solid #1d1c1a;
+}
+.saltar:hover, .saltar:focus-visible {
+  background-color: #fbfaf7;
+  color: #1d1c1a;
+  border-color: #fbfaf7;
+}
+.saltar {
+  transform: translateY(-200%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.saltar:focus, .saltar:focus-visible {
+  transform: translateY(0);
+}
+
+main:focus {
+  outline: none;
+}
+
+.cabecera-sitio {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cabecera-sitio--oculta {
+  transform: translateY(-100%);
+}
+.cabecera-sitio--compacta .navbar-raiz {
+  padding-block: 0.55rem;
+  background-color: rgba(251, 250, 247, 0.94);
+}
+
 .navbar-raiz {
   background-color: rgba(251, 250, 247, 0.85);
   backdrop-filter: saturate(180%) blur(14px);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
   border-bottom: 1px solid #dcd7ce;
   padding-block: 0.9rem;
+  transition: padding 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .navbar-raiz .navbar-brand {
   display: flex;
@@ -913,6 +979,169 @@ h4 {
   font-size: 0.875rem;
 }
 
+.estado-local {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.6rem;
+}
+.estado-local__punto {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #8e8a82;
+  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.estado-local--abierto .estado-local__punto {
+  background-color: #4f7d5c;
+  animation: latido 2s ease-out infinite;
+}
+.estado-local--cerrado .estado-local__punto {
+  background-color: #b4483c;
+}
+.estado-local--clara {
+  color: #fbfaf7;
+}
+
+.visor {
+  --bs-modal-bg: transparent;
+  --bs-modal-border-width: 0;
+}
+.visor .modal-dialog {
+  max-width: min(1200px, 100% - 2rem);
+  margin-inline: auto;
+}
+.visor .modal-content {
+  color: #fbfaf7;
+}
+.visor__barra {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1rem;
+  font-size: 0.875rem;
+}
+.visor__titulo {
+  margin: 0;
+  font-weight: 500;
+}
+.visor__contador {
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(251, 250, 247, 0.6);
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.visor__cerrar {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(251, 250, 247, 0.3);
+  background: transparent;
+  color: #fbfaf7;
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1;
+  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.visor__cerrar:hover {
+  background-color: #fbfaf7;
+  color: #1d1c1a;
+}
+.visor__figura {
+  position: relative;
+  margin: 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+}
+.visor__imagen {
+  max-width: 100%;
+  max-height: calc(100vh - 140px);
+  width: auto;
+  border-radius: 4px;
+  opacity: 0;
+  transform: scale(0.98);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.visor__imagen--visible {
+  opacity: 1;
+  transform: scale(1);
+}
+.visor__nav {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 0;
+  background-color: rgba(251, 250, 247, 0.9);
+  color: #1d1c1a;
+  font-size: 1.1rem;
+  transform: translateY(-50%);
+  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.visor__nav:hover {
+  background-color: #fbfaf7;
+  transform: translateY(-50%) scale(1.08);
+}
+.visor__nav--anterior {
+  left: 0.5rem;
+}
+@media (min-width: 992px) {
+  .visor__nav--anterior {
+    left: -4rem;
+    background-color: transparent;
+    color: #fbfaf7;
+    border: 1px solid rgba(251, 250, 247, 0.3);
+  }
+}
+.visor__nav--siguiente {
+  right: 0.5rem;
+}
+@media (min-width: 992px) {
+  .visor__nav--siguiente {
+    right: -4rem;
+    background-color: transparent;
+    color: #fbfaf7;
+    border: 1px solid rgba(251, 250, 247, 0.3);
+  }
+}
+@media (min-width: 992px) {
+  .visor__nav:hover {
+    background-color: #fbfaf7;
+    color: #1d1c1a;
+  }
+}
+
+.modal-backdrop {
+  --bs-backdrop-bg: #1d1c1a;
+  --bs-backdrop-opacity: 0.94;
+}
+
+.mosaico__item {
+  cursor: zoom-in;
+}
+
 .partido {
   display: grid;
   gap: 2.5rem;
@@ -1435,4 +1664,22 @@ h4 {
   padding: 0 0 1.5rem;
   color: #57544e;
   max-width: 40rem;
+}
+
+.error-404 {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding-block: clamp(4.5rem, 10vw, 8rem);
+}
+.error-404__codigo {
+  font-size: clamp(6rem, 22vw, 14rem);
+  color: #e6e2da;
+  line-height: 0.85;
+}
+.error-404 .lead-texto {
+  margin: 0;
 }

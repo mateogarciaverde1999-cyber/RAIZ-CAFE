@@ -1,0 +1,19 @@
+@use '../abstracts' as *;
+
+// Página 404
+.error-404 {
+  min-height: 70vh;
+  @include flex(column, center, flex-start, $esp-3);
+  padding-block: $esp-6;
+
+  &__codigo {
+    @extend %titulo-display;
+    font-size: clamp(6rem, 22vw, 14rem);
+    color: $c-piedra-2;
+    line-height: 0.85;
+  }
+
+  .lead-texto {
+    margin: 0;
+  }
+}

@@ -1,0 +1,133 @@
+@use '../abstracts' as *;
+
+// Visor de fotos (modal de Bootstrap a pantalla completa)
+.visor {
+  --bs-modal-bg: transparent;
+  --bs-modal-border-width: 0;
+
+  .modal-dialog {
+    max-width: min(1200px, 100% - 2rem);
+    margin-inline: auto;
+  }
+
+  .modal-content {
+    color: $c-fondo;
+  }
+
+  &__barra {
+    @include flex(row, space-between, center, $esp-2);
+    padding-block: $esp-2;
+    font-size: $fs-sm;
+  }
+
+  &__titulo {
+    margin: 0;
+    font-weight: $fw-medium;
+  }
+
+  &__contador {
+    @include etiqueta(rgba($c-fondo, 0.6));
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__cerrar {
+    @include flex(row, center, center);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba($c-fondo, 0.3);
+    background: transparent;
+    color: $c-fondo;
+    font-size: 1.5rem;
+    font-weight: $fw-light;
+    line-height: 1;
+    transition: $transicion;
+
+    &:hover {
+      background-color: $c-fondo;
+      color: $c-tinta;
+    }
+  }
+
+  &__figura {
+    position: relative;
+    margin: 0;
+    @include flex(row, center, center);
+  }
+
+  &__imagen {
+    max-width: 100%;
+    max-height: calc(100vh - 140px);
+    width: auto;
+    border-radius: $radio;
+    opacity: 0;
+    transform: scale(0.98);
+    transition: opacity 0.5s $ease, transform 0.5s $ease;
+
+    &--visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  &__nav {
+    position: absolute;
+    top: 50%;
+    @include flex(row, center, center);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 0;
+    background-color: rgba($c-fondo, 0.9);
+    color: $c-tinta;
+    font-size: 1.1rem;
+    transform: translateY(-50%);
+    transition: $transicion;
+
+    &:hover {
+      background-color: $c-fondo;
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    &--anterior {
+      left: $esp-1;
+
+      @include respond(desktop) {
+        left: -$esp-5;
+        background-color: transparent;
+        color: $c-fondo;
+        border: 1px solid rgba($c-fondo, 0.3);
+      }
+    }
+
+    &--siguiente {
+      right: $esp-1;
+
+      @include respond(desktop) {
+        right: -$esp-5;
+        background-color: transparent;
+        color: $c-fondo;
+        border: 1px solid rgba($c-fondo, 0.3);
+      }
+    }
+
+    @include respond(desktop) {
+      &:hover {
+        background-color: $c-fondo;
+        color: $c-tinta;
+      }
+    }
+  }
+}
+
+// Fondo oscuro del visor (Bootstrap lo agrega al final del body)
+.modal-backdrop {
+  --bs-backdrop-bg: #{$c-tinta};
+  --bs-backdrop-opacity: 0.94;
+}
+
+// Las fotos del mosaico se pueden abrir: cursor de lupa
+.mosaico__item {
+  cursor: zoom-in;
+}

@@ -4,6 +4,7 @@
 @use 'base/reset';
 @use 'base/typography';
 @use 'base/animations';
+@use 'base/accesibilidad';
 
 @use 'layout/navbar';
 @use 'layout/footer';
@@ -14,9 +15,12 @@
 @use 'components/marquee';
 @use 'components/cards';
 @use 'components/forms';
+@use 'components/estado';
+@use 'components/visor';
 
 @use 'pages/home';
 @use 'pages/menu';
 @use 'pages/nosotros';
 @use 'pages/galeria';
 @use 'pages/contacto';
+@use 'pages/error';
