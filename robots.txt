@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://raiz-cafe-kappa.vercel.app/sitemap.xml
