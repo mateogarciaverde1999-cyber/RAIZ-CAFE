@@ -11,6 +11,15 @@
     <meta property="og:title" content="Café Raíz | Cafetería de especialidad en Palermo, Buenos Aires">
     <meta property="og:description" content="Café Raíz es una cafetería de especialidad en Palermo: café tostado en casa, pastelería artesanal y desayunos en un espacio minimalista.">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Café Raíz">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:image" content="https://raiz-cafe-kappa.vercel.app/assets/img/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Barra blanca y luminosa de Café Raíz">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://raiz-cafe-kappa.vercel.app/">
+    <meta property="og:url" content="https://raiz-cafe-kappa.vercel.app/">
     <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,9 +28,60 @@
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
     <link rel="stylesheet" href="styles/main.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CafeOrCoffeeShop",
+        "name": "Café Raíz",
+        "description": "Cafetería de especialidad con tostado propio, pastelería artesanal y brunch en Palermo Soho.",
+        "url": "https://raiz-cafe-kappa.vercel.app/",
+        "image": "https://raiz-cafe-kappa.vercel.app/assets/img/og-image.jpg",
+        "logo": "https://raiz-cafe-kappa.vercel.app/assets/img/logo.svg",
+        "telephone": "+54 11 0000-0000",
+        "email": "hola@caferaiz.com.ar",
+        "priceRange": "$",
+        "servesCuisine": [
+          "Café de especialidad",
+          "Pastelería",
+          "Brunch"
+        ],
+        "hasMenu": "https://raiz-cafe-kappa.vercel.app/pages/menu.html",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Honduras 4800",
+          "addressLocality": "Ciudad Autónoma de Buenos Aires",
+          "addressRegion": "CABA",
+          "addressCountry": "AR"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "08:00",
+            "closes": "20:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "09:00",
+            "closes": "21:00"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <header class="sticky-top">
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="sticky-top cabecera-sitio">
       <nav class="navbar navbar-expand-lg navbar-raiz" aria-label="Navegación principal">
         <div class="container">
           <a class="navbar-brand" href="index.html">
@@ -46,7 +106,7 @@
       </nav>
     </header>
 
-    <main>
+    <main id="contenido" tabindex="-1">
       <section class="hero">
         <div class="container">
           <div class="hero__grilla">
@@ -60,13 +120,13 @@
               </div>
             </div>
             <figure class="hero__foto anim-revelar m-0">
-              <img src="assets/img/hero-barra.jpg" alt="Barra blanca curva de una cafetería minimalista con luz natural" width="1100" height="1400" fetchpriority="high">
+              <img src="assets/img/hero-barra-960.webp" srcset="assets/img/hero-barra-480.webp 480w, assets/img/hero-barra-960.webp 960w, assets/img/hero-barra-1600.webp 1600w" sizes="(min-width: 992px) 45vw, 100vw" alt="Barra blanca curva de una cafetería minimalista con luz natural" fetchpriority="high" width="960" height="1222">
             </figure>
           </div>
           <dl class="hero__datos anim-subir retraso-4">
             <div>
-              <dt>Abierto hoy</dt>
-              <dd>8:00 — 20:00 h</dd>
+              <dt>Hoy</dt>
+              <dd><span class="estado-local" data-estado-local><span class="estado-local__punto" aria-hidden="true"></span><span class="estado-local__texto">Lun a Vie 8 a 20 h</span></span></dd>
             </div>
             <div>
               <dt>Dirección</dt>
@@ -100,7 +160,7 @@
             <article class="col-12 col-sm-6 col-lg-3" data-aos="fade-up">
               <div class="producto">
                 <div class="producto__foto">
-                  <img src="assets/img/espresso.jpg" alt="Espresso servido en taza blanca, vista desde arriba" loading="lazy" width="900" height="1100">
+                  <img src="assets/img/espresso-960.webp" srcset="assets/img/espresso-480.webp 480w, assets/img/espresso-960.webp 960w" sizes="(min-width: 992px) 25vw, (min-width: 576px) 50vw, 100vw" alt="Espresso servido en taza blanca, vista desde arriba" loading="lazy" width="960" height="1173">
                 </div>
                 <div class="producto__fila">
                   <h3>Espresso</h3>
@@ -112,7 +172,7 @@
             <article class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
               <div class="producto">
                 <div class="producto__foto">
-                  <img src="assets/img/latte.jpg" alt="Barista vertiendo leche para hacer arte latte" loading="lazy" width="900" height="1100">
+                  <img src="assets/img/latte-960.webp" srcset="assets/img/latte-480.webp 480w, assets/img/latte-960.webp 960w" sizes="(min-width: 992px) 25vw, (min-width: 576px) 50vw, 100vw" alt="Barista vertiendo leche para hacer arte latte" loading="lazy" width="960" height="1173">
                 </div>
                 <div class="producto__fila">
                   <h3>Latte</h3>
@@ -124,7 +184,7 @@
             <article class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
               <div class="producto">
                 <div class="producto__foto">
-                  <img src="assets/img/medialuna.jpg" alt="Medialuna de manteca dorada sobre fondo claro" loading="lazy" width="900" height="1100">
+                  <img src="assets/img/medialuna-960.webp" srcset="assets/img/medialuna-480.webp 480w, assets/img/medialuna-960.webp 960w" sizes="(min-width: 992px) 25vw, (min-width: 576px) 50vw, 100vw" alt="Medialuna de manteca dorada sobre fondo claro" loading="lazy" width="960" height="1173">
                 </div>
                 <div class="producto__fila">
                   <h3>Medialuna</h3>
@@ -136,7 +196,7 @@
             <article class="col-12 col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
               <div class="producto">
                 <div class="producto__foto">
-                  <img src="assets/img/cold-brew.jpg" alt="Vaso de cold brew con leche sobre mesa blanca" loading="lazy" width="900" height="1100">
+                  <img src="assets/img/cold-brew-960.webp" srcset="assets/img/cold-brew-480.webp 480w, assets/img/cold-brew-960.webp 960w" sizes="(min-width: 992px) 25vw, (min-width: 576px) 50vw, 100vw" alt="Vaso de cold brew con leche sobre mesa blanca" loading="lazy" width="960" height="1173">
                 </div>
                 <div class="producto__fila">
                   <h3>Cold brew</h3>
@@ -153,7 +213,7 @@
         <div class="container">
           <div class="partido">
             <figure class="partido__foto m-0" data-aos="fade-up">
-              <img src="assets/img/filtrado.jpg" alt="Café filtrado preparado con método pour over" loading="lazy" width="900" height="1100">
+              <img src="assets/img/filtrado-960.webp" srcset="assets/img/filtrado-480.webp 480w, assets/img/filtrado-960.webp 960w" sizes="(min-width: 992px) 45vw, 100vw" alt="Café filtrado preparado con método pour over" loading="lazy" width="960" height="1173">
             </figure>
             <div class="partido__texto" data-aos="fade-up" data-aos-delay="150">
               <p class="etiqueta">02 — El proceso</p>
@@ -198,7 +258,7 @@
         <div class="container">
           <div class="partido partido--invertido">
             <figure class="partido__foto m-0" data-aos="fade-up">
-              <img src="assets/img/galeria-2.jpg" alt="Salón blanco y luminoso con lámparas de mimbre y mesas de madera" loading="lazy" width="900" height="1200">
+              <img src="assets/img/galeria-2-960.webp" srcset="assets/img/galeria-2-480.webp 480w, assets/img/galeria-2-960.webp 960w, assets/img/galeria-2-1600.webp 1600w" sizes="(min-width: 992px) 45vw, 100vw" alt="Salón blanco y luminoso con lámparas de mimbre y mesas de madera" loading="lazy" width="960" height="1280">
             </figure>
             <div class="partido__texto" data-aos="fade-up" data-aos-delay="150">
               <p class="etiqueta">03 — El espacio</p>
@@ -246,7 +306,8 @@
           </section>
           <section class="col-12 col-md-4 col-lg-2">
             <h3>Horarios</h3>
-            <p class="mb-0">Lun a Vie · 8 a 20 h<br>Sáb y Dom · 9 a 21 h</p>
+            <p>Lun a Vie · 8 a 20 h<br>Sáb y Dom · 9 a 21 h</p>
+            <span class="estado-local estado-local--clara" data-estado-local><span class="estado-local__punto" aria-hidden="true"></span><span class="estado-local__texto">Consultá horarios</span></span>
             <div class="footer__redes">
               <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
                 <img src="assets/icons/instagram.svg" alt="Ícono de Instagram" width="18" height="18">
@@ -270,8 +331,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-    <script>
-      AOS.init({ duration: 900, easing: 'ease-out-cubic', once: true, offset: 80 });
-    </script>
+    <script src="js/main.js"></script>
   </body>
 </html>
