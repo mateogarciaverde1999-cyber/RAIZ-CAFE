@@ -2,7 +2,7 @@
 
 Sitio web estático de 5 páginas para **Café Raíz**, una cafetería de especialidad ficticia en Palermo, Buenos Aires, con una estética **minimal nórdica**: blancos cálidos, grises piedra, tipografía fina y mucho espacio.
 
-🔗 **Sitio desplegado:** _PEGAR AQUÍ EL LINK DE VERCEL / NETLIFY_
+🔗 **Sitio desplegado en Vercel:** https://raiz-cafe-kappa.vercel.app/
 
 ## Páginas
 
