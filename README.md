@@ -53,8 +53,8 @@ Sitio web estático de 5 páginas para **Café Raíz**, una cafetería de especi
 
 ```bash
 npm install
-npm run build   # compila scss/main.scss → styles/main.css
-npm run watch   # compila al guardar
+npm run sass:build   # compila scss/main.scss → styles/main.css
+npm run sass:watch   # compila al guardar
 ```
 
 ## Créditos

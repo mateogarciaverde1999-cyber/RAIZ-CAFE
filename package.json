@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "Proyecto final Coderhouse: sitio estático de 5 páginas para Café Raíz",
   "scripts": {
-    "build": "sass scss/main.scss styles/main.css --no-source-map",
-    "watch": "sass --watch scss/main.scss styles/main.css"
+    "sass:build": "sass scss/main.scss styles/main.css --no-source-map",
+    "sass:watch": "sass --watch scss/main.scss styles/main.css"
   },
   "devDependencies": {
     "sass": "^1.80.0"
