@@ -1,0 +1,33 @@
+@use '../abstracts' as *;
+
+// Cinta de texto en movimiento continuo (animación nativa con keyframes)
+.cinta {
+  border-block: $borde;
+  padding-block: $esp-3;
+  overflow: hidden;
+  white-space: nowrap;
+
+  &__pista {
+    display: inline-flex;
+    animation: desplazar 38s linear infinite;
+  }
+
+  &:hover &__pista {
+    animation-play-state: paused;
+  }
+
+  span {
+    @extend %titulo-display;
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    padding-inline: $esp-3;
+    @include flex(row, flex-start, center, $esp-4);
+
+    &::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: $c-roble;
+    }
+  }
+}

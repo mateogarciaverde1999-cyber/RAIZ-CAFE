@@ -1,0 +1,83 @@
+@use '../abstracts' as *;
+
+.hero {
+  padding-block: $esp-4 $esp-5;
+
+  @include respond(desktop) {
+    padding-block: $esp-5 $esp-6;
+  }
+
+  &__grilla {
+    display: grid;
+    gap: $esp-4;
+
+    @include respond(desktop) {
+      grid-template-columns: 1.15fr 1fr;
+      gap: $esp-5;
+      align-items: end;
+    }
+  }
+
+  &__texto {
+    .titulo-xl {
+      margin-bottom: $esp-4;
+    }
+
+    .lead-texto {
+      margin-bottom: $esp-4;
+    }
+  }
+
+  &__acciones {
+    @include flex(row, flex-start, center, $esp-2);
+    flex-wrap: wrap;
+  }
+
+  &__foto {
+    @include proporcion(4, 5);
+    border-radius: $radio;
+    max-height: 78vh;
+    width: 100%;
+
+    img {
+      @extend %imagen-cubrir;
+    }
+  }
+
+  // Fila de datos bajo el hero
+  &__datos {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin-top: $esp-5;
+    border-top: $borde;
+
+    @include respond(tablet) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    div {
+      padding-block: $esp-3;
+      border-bottom: $borde;
+
+      @include respond(tablet) {
+        border-bottom: 0;
+        padding-right: $esp-3;
+
+        & + div {
+          border-left: $borde;
+          padding-left: $esp-3;
+        }
+      }
+    }
+
+    dt {
+      @include etiqueta;
+      margin-bottom: 0.35rem;
+    }
+
+    dd {
+      margin: 0;
+      font-size: $fs-md;
+    }
+  }
+}

@@ -1,0 +1,109 @@
+@use '../abstracts' as *;
+
+// Bloque partido: foto + texto
+.partido {
+  display: grid;
+  gap: $esp-4;
+
+  @include respond(desktop) {
+    grid-template-columns: 1fr 1fr;
+    gap: $esp-6;
+    align-items: center;
+  }
+
+  &--invertido &__foto {
+    @include respond(desktop) {
+      order: 2;
+    }
+  }
+
+  &__foto {
+    @include proporcion(4, 5);
+    border-radius: $radio;
+
+    img {
+      @extend %imagen-cubrir;
+    }
+  }
+
+  &__texto .titulo-l {
+    margin-bottom: $esp-3;
+  }
+}
+
+// Lista de pasos numerados
+.pasos {
+  @extend %reset-lista;
+  margin-block: $esp-4;
+  counter-reset: paso;
+
+  li {
+    counter-increment: paso;
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: $esp-2;
+    padding-block: $esp-3;
+    border-top: $borde;
+
+    &:last-child {
+      border-bottom: $borde;
+    }
+
+    &::before {
+      content: counter(paso, decimal-leading-zero);
+      @include etiqueta($c-roble);
+      padding-top: 0.3rem;
+    }
+  }
+
+  h3 {
+    font-size: $fs-md;
+    font-weight: $fw-medium;
+    margin-bottom: 0.25rem;
+  }
+
+  p {
+    margin: 0;
+    color: $c-tinta-suave;
+    font-size: $fs-sm;
+  }
+}
+
+// Cita destacada
+.cita {
+  max-width: 62rem;
+  margin-inline: auto;
+  text-align: center;
+
+  blockquote {
+    @extend %titulo-display;
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    line-height: 1.2;
+    margin: 0 0 $esp-4;
+  }
+
+  figcaption {
+    @include etiqueta;
+  }
+}
+
+// Llamado a la acción final
+.cta-final {
+  display: grid;
+  gap: $esp-4;
+
+  @include respond(desktop) {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: end;
+  }
+
+  .titulo-xl {
+    color: $c-fondo;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  p {
+    color: rgba($c-fondo, 0.65);
+    margin-bottom: $esp-3;
+  }
+}

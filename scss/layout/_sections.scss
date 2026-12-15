@@ -1,0 +1,97 @@
+@use '../abstracts' as *;
+
+.seccion {
+  padding-block: $esp-6;
+
+  &--piedra {
+    background-color: $c-piedra;
+  }
+
+  &--oscura {
+    background-color: $c-tinta;
+    color: rgba($c-fondo, 0.7);
+
+    h2,
+    h3 {
+      color: $c-fondo;
+    }
+  }
+
+  &--sin-arriba {
+    padding-top: 0;
+  }
+}
+
+// Encabezado de sección: título a la izquierda, texto/enlace a la derecha
+.encabezado {
+  @include flex(column, space-between, flex-start, $esp-3);
+  margin-bottom: $esp-5;
+
+  @include respond(desktop) {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .titulo-l {
+    max-width: 18ch;
+  }
+
+  p {
+    max-width: 26rem;
+    margin: 0;
+    color: $c-tinta-suave;
+  }
+}
+
+// Encabezado de páginas internas
+.cabecera-pagina {
+  padding-block: $esp-5 $esp-4;
+
+  @include respond(desktop) {
+    padding-block: 7rem $esp-5;
+  }
+
+  &__migas {
+    @extend %reset-lista;
+    @include flex(row, flex-start, center, 0.6rem);
+    @include etiqueta;
+    margin-bottom: $esp-4;
+
+    li + li::before {
+      content: '/';
+      margin-right: 0.6rem;
+      color: $c-linea;
+    }
+
+    a:hover {
+      color: $c-tinta;
+    }
+  }
+
+  &__fila {
+    display: grid;
+    gap: $esp-3;
+
+    @include respond(desktop) {
+      grid-template-columns: 1.4fr 1fr;
+      align-items: end;
+    }
+  }
+
+  .lead-texto {
+    margin: 0;
+  }
+}
+
+.banner-foto {
+  @include proporcion(16, 9);
+  border-radius: $radio;
+
+  @include respond(desktop) {
+    aspect-ratio: 21 / 8;
+  }
+
+  img {
+    @extend %imagen-cubrir;
+  }
+}

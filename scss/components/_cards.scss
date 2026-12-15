@@ -1,0 +1,96 @@
+@use '../abstracts' as *;
+
+// Tarjeta de producto
+.producto {
+  display: block;
+  height: 100%;
+
+  &__foto {
+    @include proporcion(4, 5);
+    @include zoom-imagen(1.06);
+    border-radius: $radio;
+    background-color: $c-piedra-2;
+    margin-bottom: $esp-2;
+
+    img {
+      @extend %imagen-cubrir;
+    }
+  }
+
+  &__fila {
+    @include flex(row, space-between, baseline, $esp-2);
+  }
+
+  h3 {
+    font-size: $fs-md;
+    font-weight: $fw-medium;
+    letter-spacing: -0.01em;
+  }
+
+  &__precio {
+    font-size: $fs-sm;
+    color: $c-tinta-suave;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  p {
+    font-size: $fs-sm;
+    color: $c-gris;
+    margin: 0.35rem 0 0;
+  }
+}
+
+// Bloque numerado (valores / pilares)
+.pilar {
+  @extend %linea-superior;
+  height: 100%;
+
+  &__numero {
+    @include etiqueta($c-roble);
+    display: block;
+    margin-bottom: $esp-4;
+  }
+
+  h3 {
+    font-size: $fs-lg;
+    font-weight: $fw-regular;
+    margin-bottom: $esp-1;
+  }
+
+  p {
+    color: $c-tinta-suave;
+    margin: 0;
+  }
+}
+
+// Tarjeta de persona del equipo
+.persona {
+  &__foto {
+    @include proporcion(4, 5);
+    @include zoom-imagen(1.04);
+    border-radius: $radio;
+    margin-bottom: $esp-2;
+
+    img {
+      @extend %imagen-cubrir;
+      filter: grayscale(100%);
+      transition: filter 0.8s $ease, transform 1.2s $ease;
+    }
+  }
+
+  &:hover &__foto img {
+    filter: grayscale(0%);
+  }
+
+  h3 {
+    font-size: $fs-md;
+    font-weight: $fw-medium;
+  }
+
+  span {
+    @include etiqueta;
+    display: block;
+    margin-top: 0.25rem;
+  }
+}

@@ -1,0 +1,22 @@
+// ==========================================================
+// main.scss — SOLO importa los partials (sin estilos propios)
+// ==========================================================
+@use 'base/reset';
+@use 'base/typography';
+@use 'base/animations';
+
+@use 'layout/navbar';
+@use 'layout/footer';
+@use 'layout/sections';
+
+@use 'components/buttons';
+@use 'components/hero';
+@use 'components/marquee';
+@use 'components/cards';
+@use 'components/forms';
+
+@use 'pages/home';
+@use 'pages/menu';
+@use 'pages/nosotros';
+@use 'pages/galeria';
+@use 'pages/contacto';

@@ -1,0 +1,52 @@
+// ==========================================================
+// Variables — sistema de diseño "minimal nórdico"
+// ==========================================================
+
+// ---------- Colores ----------
+$c-fondo: #fbfaf7;        // blanco cálido
+$c-piedra: #f1eee8;       // gris piedra claro
+$c-piedra-2: #e6e2da;     // gris piedra medio
+$c-linea: #dcd7ce;        // líneas finas
+$c-tinta: #1d1c1a;        // texto principal / oscuro
+$c-tinta-suave: #57544e;  // texto secundario
+$c-gris: #8e8a82;         // texto terciario
+$c-roble: #8c6d4f;        // acento (madera de roble)
+$c-blanco: #ffffff;
+
+// ---------- Tipografía ----------
+$f-titulos: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+$f-texto: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+$f-acento: 'Instrument Serif', Georgia, serif;
+
+$fs-xs: 0.75rem;
+$fs-sm: 0.875rem;
+$fs-base: 1rem;
+$fs-md: 1.125rem;
+$fs-lg: clamp(1.25rem, 2vw, 1.5rem);
+$fs-xl: clamp(2rem, 4.2vw, 3.25rem);
+$fs-xxl: clamp(2.75rem, 7vw, 6rem);
+
+$fw-light: 300;
+$fw-regular: 400;
+$fw-medium: 500;
+
+// ---------- Espaciado ----------
+$esp-1: 0.5rem;
+$esp-2: 1rem;
+$esp-3: 1.5rem;
+$esp-4: 2.5rem;
+$esp-5: 4rem;
+$esp-6: clamp(4.5rem, 10vw, 8rem);
+
+// ---------- Bordes, sombras y movimiento ----------
+$radio: 4px;
+$borde: 1px solid $c-linea;
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+$transicion: all 0.45s $ease;
+
+// ---------- Layout y breakpoints ----------
+$ancho-max: 1280px;
+$bp-sm: 576px;
+$bp-tablet: 768px;
+$bp-desktop: 992px;
+$bp-wide: 1200px;

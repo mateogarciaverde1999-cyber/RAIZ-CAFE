@@ -1,0 +1,75 @@
+@use 'variables' as *;
+
+// Media query mobile-first: @include respond(tablet) { ... }
+@mixin respond($bp) {
+  @if $bp == sm {
+    @media (min-width: $bp-sm) { @content; }
+  } @else if $bp == tablet {
+    @media (min-width: $bp-tablet) { @content; }
+  } @else if $bp == desktop {
+    @media (min-width: $bp-desktop) { @content; }
+  } @else if $bp == wide {
+    @media (min-width: $bp-wide) { @content; }
+  } @else {
+    @media (min-width: $bp) { @content; }
+  }
+}
+
+// Flexbox con parámetros
+@mixin flex($direccion: row, $justify: flex-start, $align: center, $gap: 0) {
+  display: flex;
+  flex-direction: $direccion;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap;
+}
+
+// Grilla automática que nunca desborda
+@mixin grilla($min: 260px, $gap: $esp-3) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min($min, 100%), 1fr));
+  gap: $gap;
+}
+
+// Variante de botón: fondo, color de texto y color del borde
+@mixin boton($fondo, $color, $borde: $fondo) {
+  background-color: $fondo;
+  color: $color;
+  border: 1px solid $borde;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $color;
+    color: $fondo;
+    border-color: $color;
+  }
+}
+
+// Texto con estilo de etiqueta en mayúsculas
+@mixin etiqueta($color: $c-gris, $tamano: $fs-xs) {
+  font-family: $f-texto;
+  font-size: $tamano;
+  font-weight: $fw-medium;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $color;
+}
+
+// Imagen con zoom suave al hacer hover sobre el contenedor
+@mixin zoom-imagen($escala: 1.05, $duracion: 1.2s) {
+  overflow: hidden;
+
+  img {
+    transition: transform $duracion $ease;
+  }
+
+  &:hover img {
+    transform: scale($escala);
+  }
+}
+
+// Proporción fija para medios
+@mixin proporcion($ancho, $alto) {
+  aspect-ratio: #{$ancho} / #{$alto};
+  overflow: hidden;
+}

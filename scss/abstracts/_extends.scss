@@ -1,0 +1,43 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Placeholders reutilizables con @extend
+
+%imagen-cubrir {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+%titulo-display {
+  font-family: $f-titulos;
+  font-weight: $fw-light;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  color: $c-tinta;
+}
+
+%linea-superior {
+  border-top: $borde;
+  padding-top: $esp-3;
+}
+
+%reset-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+%boton-base {
+  @include flex(row, center, center, 0.75rem);
+  display: inline-flex;
+  font-family: $f-texto;
+  font-size: $fs-sm;
+  font-weight: $fw-medium;
+  letter-spacing: 0.02em;
+  padding: 0.95rem 1.6rem;
+  border-radius: 999px;
+  transition: $transicion;
+  cursor: pointer;
+}

@@ -1,0 +1,117 @@
+@use '../abstracts' as *;
+
+// Pestañas de Bootstrap con estilo de subrayado
+.menu-tabs {
+  @include flex(row, flex-start, center, $esp-3);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  border-bottom: $borde;
+  margin-bottom: $esp-4;
+  scrollbar-width: none;
+
+  @include respond(tablet) {
+    gap: $esp-4;
+  }
+
+  .nav-link {
+    position: relative;
+    font-family: $f-titulos;
+    font-size: $fs-lg;
+    font-weight: $fw-light;
+    color: $c-gris;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0 0 $esp-2;
+    white-space: nowrap;
+    transition: color 0.4s $ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1px;
+      background-color: $c-tinta;
+      transform: scaleX(0);
+      transition: transform 0.5s $ease;
+    }
+
+    &:hover {
+      color: $c-tinta;
+    }
+
+    &.active {
+      color: $c-tinta;
+      background: none;
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+}
+
+.carta {
+  display: grid;
+  gap: $esp-5;
+
+  @include respond(desktop) {
+    grid-template-columns: 1fr 1.25fr;
+    gap: $esp-6;
+    align-items: start;
+  }
+
+  &__foto {
+    @include proporcion(4, 5);
+    border-radius: $radio;
+
+    @include respond(desktop) {
+      position: sticky;
+      top: 110px;
+    }
+
+    img {
+      @extend %imagen-cubrir;
+    }
+  }
+}
+
+.item-menu {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: $esp-2;
+  padding-block: $esp-3;
+  border-bottom: $borde;
+
+  h3 {
+    font-size: $fs-md;
+    font-weight: $fw-medium;
+  }
+
+  p {
+    grid-column: 1 / -1;
+    margin: 0.25rem 0 0;
+    font-size: $fs-sm;
+    color: $c-gris;
+    max-width: 32rem;
+  }
+
+  &__precio {
+    font-variant-numeric: tabular-nums;
+    color: $c-tinta-suave;
+  }
+
+  &__tag {
+    @include etiqueta($c-roble, 0.625rem);
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+}
+
+.nota-menu {
+  margin-top: $esp-3;
+  font-size: $fs-xs;
+  color: $c-gris;
+}

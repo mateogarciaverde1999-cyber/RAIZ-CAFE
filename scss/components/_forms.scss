@@ -1,0 +1,84 @@
+@use '../abstracts' as *;
+
+// Formulario con campos de línea inferior (estilo minimal)
+.formulario {
+  .campo {
+    position: relative;
+  }
+
+  .form-label {
+    @include etiqueta;
+    margin-bottom: 0.25rem;
+  }
+
+  .form-control,
+  .form-select {
+    background-color: transparent;
+    border: 0;
+    border-bottom: 1px solid $c-linea;
+    border-radius: 0;
+    padding: 0.7rem 0;
+    font-size: $fs-md;
+    color: $c-tinta;
+    transition: border-color 0.4s $ease;
+
+    &:focus {
+      box-shadow: none;
+      border-color: $c-tinta;
+      background-color: transparent;
+    }
+
+    &::placeholder {
+      color: $c-gris;
+      font-size: $fs-base;
+    }
+  }
+
+  .form-select {
+    background-position: right 0 center;
+  }
+
+  textarea {
+    min-height: 130px;
+    resize: vertical;
+  }
+
+  .form-check-input {
+    border-color: $c-gris;
+    border-radius: 2px;
+
+    &:checked {
+      background-color: $c-tinta;
+      border-color: $c-tinta;
+    }
+
+    &:focus {
+      box-shadow: none;
+    }
+  }
+
+  .form-check-label {
+    font-size: $fs-sm;
+    color: $c-tinta-suave;
+  }
+
+  .invalid-feedback {
+    font-size: $fs-xs;
+  }
+
+  .was-validated &,
+  &.was-validated {
+    .form-control:invalid,
+    .form-select:invalid {
+      border-color: #b4483c;
+      background-image: none;
+    }
+  }
+}
+
+.aviso-exito {
+  @extend %linea-superior;
+  margin-top: $esp-3;
+  color: $c-tinta;
+  font-size: $fs-sm;
+}

@@ -1,0 +1,78 @@
+@use '../abstracts' as *;
+
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: $esp-4;
+  border-top: $borde;
+
+  @include respond(tablet) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  div {
+    padding: $esp-3 $esp-2 $esp-3 0;
+  }
+
+  strong {
+    @extend %titulo-display;
+    display: block;
+    font-size: $fs-xl;
+  }
+
+  span {
+    @include etiqueta;
+  }
+}
+
+// Línea de tiempo: vertical en mobile, horizontal en desktop
+.linea-tiempo {
+  @extend %reset-lista;
+  display: grid;
+  gap: 0;
+
+  @include respond(desktop) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: $esp-3;
+  }
+
+  li {
+    position: relative;
+    padding: 0 0 $esp-4 $esp-4;
+    border-left: $borde;
+
+    @include respond(desktop) {
+      padding: $esp-4 0 0;
+      border-left: 0;
+      border-top: $borde;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      top: 0.4rem;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: $c-tinta;
+
+      @include respond(desktop) {
+        left: 0;
+        top: -5px;
+      }
+    }
+  }
+
+  strong {
+    @extend %titulo-display;
+    display: block;
+    font-size: $fs-xl;
+    margin-bottom: $esp-1;
+  }
+
+  p {
+    color: $c-tinta-suave;
+    margin: 0;
+  }
+}

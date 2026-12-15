@@ -1,0 +1,59 @@
+@use '../abstracts' as *;
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: $f-titulos;
+  font-weight: $fw-regular;
+  letter-spacing: -0.02em;
+  color: $c-tinta;
+  margin: 0;
+}
+
+.titulo-xl {
+  @extend %titulo-display;
+  font-size: $fs-xxl;
+}
+
+.titulo-l {
+  @extend %titulo-display;
+  font-size: $fs-xl;
+  line-height: 1.08;
+}
+
+// Palabras destacadas en serif itálica
+.serif {
+  font-family: $f-acento;
+  font-style: italic;
+  font-weight: $fw-regular;
+  letter-spacing: -0.01em;
+}
+
+.etiqueta {
+  @include etiqueta;
+  @include flex(row, flex-start, center, 0.75rem);
+  margin-bottom: $esp-3;
+
+  &::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background-color: currentColor;
+  }
+
+  &--clara {
+    color: rgba($c-fondo, 0.6);
+  }
+}
+
+.lead-texto {
+  font-size: $fs-md;
+  line-height: 1.7;
+  color: $c-tinta-suave;
+  max-width: 34rem;
+}
+
+.texto-suave {
+  color: $c-tinta-suave;
+}

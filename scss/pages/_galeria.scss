@@ -1,0 +1,140 @@
+@use 'sass:list';
+@use '../abstracts' as *;
+
+// Mosaico de imágenes con distintos tamaños
+.mosaico {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $esp-2;
+
+  @include respond(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond(desktop) {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 280px;
+    gap: $esp-3;
+  }
+
+  &__item {
+    position: relative;
+    margin: 0;
+    border-radius: $radio;
+    aspect-ratio: 1;
+    @include zoom-imagen(1.06);
+
+    // En desktop cada foto ocupa una posición fija del mosaico 3x3
+    @include respond(desktop) {
+      aspect-ratio: auto;
+
+      $posiciones: (
+        1: (1, '1 / 3'),
+        2: (2, '1'),
+        3: (3, '1'),
+        4: (2, '2'),
+        5: (3, '2 / 4'),
+        6: ('1 / 3', '3')
+      );
+
+      @each $n, $pos in $posiciones {
+        &:nth-child(#{$n}) {
+          grid-column: #{list.nth($pos, 1)};
+          grid-row: #{list.nth($pos, 2)};
+        }
+      }
+    }
+
+    img {
+      @extend %imagen-cubrir;
+    }
+
+    figcaption {
+      position: absolute;
+      left: $esp-2;
+      bottom: $esp-2;
+      background-color: $c-fondo;
+      color: $c-tinta;
+      font-size: $fs-xs;
+      font-weight: $fw-medium;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: $transicion;
+    }
+
+    &:hover,
+    &:focus-within {
+      figcaption {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    // En pantallas táctiles la etiqueta se ve siempre
+    @media (hover: none) {
+      figcaption {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+}
+
+// Carrusel de Bootstrap con estilo minimal
+.carrusel-raiz {
+  border-radius: $radio;
+  overflow: hidden;
+
+  .carousel-item {
+    @include proporcion(4, 3);
+
+    @include respond(tablet) {
+      aspect-ratio: 21 / 9;
+    }
+
+    img {
+      @extend %imagen-cubrir;
+    }
+  }
+
+  .carousel-caption {
+    left: $esp-2;
+    right: auto;
+    bottom: $esp-2;
+    text-align: left;
+    background-color: $c-fondo;
+    color: $c-tinta;
+    padding: 0.6rem 1rem;
+    border-radius: 999px;
+
+    @include respond(tablet) {
+      left: $esp-3;
+      bottom: $esp-3;
+    }
+
+    p {
+      margin: 0;
+      font-size: $fs-sm;
+      font-weight: $fw-medium;
+    }
+  }
+
+  .carousel-indicators {
+    justify-content: flex-end;
+    margin: 0 $esp-3 $esp-3 0;
+
+    [data-bs-target] {
+      width: 24px;
+      height: 2px;
+      border: 0;
+      background-color: $c-fondo;
+    }
+  }
+
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 12%;
+  }
+}

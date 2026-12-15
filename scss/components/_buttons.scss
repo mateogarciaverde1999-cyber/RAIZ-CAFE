@@ -1,0 +1,62 @@
+@use '../abstracts' as *;
+
+.boton {
+  @extend %boton-base;
+
+  // Flecha que se desplaza al hacer hover
+  .flecha {
+    display: inline-block;
+    transition: transform 0.45s $ease;
+  }
+
+  &:hover .flecha {
+    transform: translateX(5px);
+  }
+
+  &--oscuro {
+    @include boton($c-tinta, $c-fondo);
+  }
+
+  &--claro {
+    @include boton($c-fondo, $c-tinta);
+  }
+
+  &--contorno {
+    @include boton(transparent, $c-tinta, $c-tinta);
+
+    &:hover,
+    &:focus-visible {
+      background-color: $c-tinta;
+      color: $c-fondo;
+    }
+  }
+
+  &--chico {
+    padding: 0.6rem 1.2rem;
+    font-size: $fs-xs;
+  }
+}
+
+// Enlace de texto subrayado
+.enlace {
+  @include flex(row, flex-start, center, 0.5rem);
+  font-size: $fs-sm;
+  font-weight: $fw-medium;
+  color: $c-tinta;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid $c-tinta;
+  width: fit-content;
+
+  .flecha {
+    transition: transform 0.45s $ease;
+  }
+
+  &:hover {
+    color: $c-roble;
+    border-color: $c-roble;
+
+    .flecha {
+      transform: translateX(5px);
+    }
+  }
+}

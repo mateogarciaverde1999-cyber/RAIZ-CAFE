@@ -1,0 +1,85 @@
+@use '../abstracts' as *;
+
+.footer {
+  background-color: $c-tinta;
+  color: rgba($c-fondo, 0.65);
+  padding-block: $esp-6 $esp-3;
+  font-size: $fs-sm;
+
+  h3 {
+    @include etiqueta(rgba($c-fondo, 0.45));
+    margin-bottom: $esp-2;
+  }
+
+  ul {
+    @extend %reset-lista;
+
+    li + li {
+      margin-top: 0.5rem;
+    }
+  }
+
+  a:hover {
+    color: $c-fondo;
+  }
+
+  &__titulo {
+    @extend %titulo-display;
+    color: $c-fondo;
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    margin-bottom: $esp-3;
+  }
+
+  &__redes {
+    @include flex(row, flex-start, center, 0.75rem);
+    margin-top: $esp-3;
+
+    a {
+      @include flex(row, center, center);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba($c-fondo, 0.2);
+
+      img {
+        width: 18px;
+        height: 18px;
+      }
+
+      &:hover {
+        background-color: rgba($c-fondo, 0.1);
+        border-color: $c-fondo;
+        transform: translateY(-3px);
+      }
+    }
+  }
+
+  &__marca {
+    font-family: $f-titulos;
+    font-weight: $fw-medium;
+    font-size: clamp(4rem, 19vw, 16rem);
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+    color: rgba($c-fondo, 0.06);
+    margin-top: $esp-5;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  &__copy {
+    @include flex(column, space-between, flex-start, $esp-1);
+    border-top: 1px solid rgba($c-fondo, 0.12);
+    padding-top: $esp-3;
+    font-size: $fs-xs;
+    color: rgba($c-fondo, 0.45);
+
+    @include respond(tablet) {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+}
